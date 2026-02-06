@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e6f7ff;
+            padding: 30px;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            margin-left: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather Checker</h1>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter city name" required />
+            <input type="submit" value="Get Weather" />
+        </form>
+
+        {% if country_code %}
+        <div class="result">
+            <h2>Weather Information for {{ city }}</h2>
+            <p><strong>Country Code:</strong> {{ country_code }}</p>
+            <p><strong>Coordinates:</strong> {{ coordinates }}</p>
+            <p><strong>Temperature:</strong> {{ temp }} °C</p>
+            <p><strong>Humidity:</strong> {{ humidty }}%</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
